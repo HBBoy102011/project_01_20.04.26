@@ -1,0 +1,29 @@
+<h1>Корзина товаров</h1>
+
+{% for item in cart %}
+    <div style="margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 15px;">
+        <h3>{{ item.product.name }}</h3>
+
+        {% if item.product.image %}
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" width="120">
+        {% endif %}
+
+        <p>Цена за единицу: {{ item.price }} тг</p>
+        <p>Количество: <strong>{{ item.quantity }}</strong></p>
+        <p>Сумма: <strong>{{ item.total_price }} тг</strong></p>
+
+        <a href="{% url 'remove_from_cart' item.product.id %}" 
+           style="color: red; text-decoration: underline;">
+            Удалить товар
+        </a>
+    </div>
+{% empty %}
+    <p>Ваша корзина пуста.</p>
+{% endfor %}
+
+{% if cart %}
+    <h3>Итого: {{ cart.get_total_price }} тг</h3>
+{% endif %}
+
+<br>
+<a href="{% url 'product_list' %}">← Вернуться к каталогу товаров</a>

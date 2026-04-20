@@ -1,0 +1,46 @@
+/* контейнер */
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* карточка */
+.product-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+/* эффект при наведении */
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+/* название */
+.product-card h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* цена */
+.price {
+    color: #2ecc71;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* описание */
+.description {
+    font-size: 14px;
+    color: #555;
+}
+button:hover{
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    color:aqua;
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.name }} - Магазин</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .comment { border: 1px solid #ddd; padding: 12px; margin-bottom: 15px; border-radius: 8px; }
+        .comment-header { color: #555; font-size: 0.9em; }
+    </style>
+</head>
+    {% load static %}
+<body>
+    <h1>{{ product.name }}</h1>
+    <p><strong>Описание:</strong> {{ product.description }}</p>
+    <img src="media\images\oooo.webp" alt="{{ product.name }}" 
+                     style="width: 250px; height: 200px; border-radius: 20%; ">
+
+    <h2>Комментарии ({{ comments|length }})</h2>
+
+    {% for comment in comments %}
+        <div class="comment">
+            <div class="comment-header">
+                <strong>{{ comment.author.username }}</strong> — {{ comment.created_at|date:"d.m.Y в H:i" }}
+            </div>
+            <p>{{ comment.text }}</p>
+        </div>
+    {% empty %}
+        <p>Комментариев пока нет. Будьте первым!</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+        <h3>Добавить комментарий</h3>
+        <form method="post" action="{% url 'shop:product_detail' product.pk %}">
+    {% csrf_token %}
+    
+    <textarea name="text" rows="4" cols="50" placeholder="Напишите комментарий..." required></textarea>
+    <br><br>
+    <button type="submit">Отправить комментарий</button>
+</form>
+    {% else %}
+        <p style="color: #d32f2f;">
+            Чтобы оставить комментарий, пожалуйста, 
+            <a href="{% url 'login' %}">войдите в аккаунт</a>.
+        </p>
+    {% endif %}
+
+    <br>
+    <a href="/">← На главную</a>
+</body>
+</html>
